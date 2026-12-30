@@ -1,0 +1,12 @@
+diff --git a/src/psi/config/data_lerobot.py b/src/psi/config/data_lerobot.py
+--- a/src/psi/config/data_lerobot.py
++++ b/src/psi/config/data_lerobot.py
+@@ -13,6 +13,8 @@ from psi.config.transform import ActionStateTransform
+ class LerobotDataConfig(DataConfig):
+     root_dir: str
+     train_repo_ids: List[str] = Field(default_factory=list)
+     val_repo_ids: List[str] = Field(default_factory=list)
++    # FinetuneTrainer reads this field when creating the training DataLoader.
++    num_workers: int = Field(default=12, ge=1)
+ 
+     @model_validator(mode="after")

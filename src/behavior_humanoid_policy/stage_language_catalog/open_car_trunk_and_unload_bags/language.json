@@ -1,0 +1,85 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "open_car_trunk_and_unload_bags",
+  "instruction": "Open the trunk of the car, take both bags out of the trunk and put the bags on the floor, and close the trunk.",
+  "scene": "house",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/open_car_trunk_and_unload_bags/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "open",
+      "car.n.01_1"
+    ],
+    [
+      "or",
+      [
+        "and",
+        [
+          "onfloor",
+          "canvas_grocery_bag.n.01_1",
+          "floor.n.01_1"
+        ],
+        [
+          "release",
+          "agent.n.01_1",
+          "canvas_grocery_bag.n.01_1"
+        ]
+      ],
+      [
+        "and",
+        [
+          "onfloor",
+          "black_grocery_bag.n.01_1",
+          "floor.n.01_1"
+        ],
+        [
+          "release",
+          "agent.n.01_1",
+          "black_grocery_bag.n.01_1"
+        ]
+      ]
+    ],
+    [
+      "and",
+      [
+        "onfloor",
+        "canvas_grocery_bag.n.01_1",
+        "floor.n.01_1"
+      ],
+      [
+        "release",
+        "agent.n.01_1",
+        "canvas_grocery_bag.n.01_1"
+      ],
+      [
+        "onfloor",
+        "black_grocery_bag.n.01_1",
+        "floor.n.01_1"
+      ],
+      [
+        "release",
+        "agent.n.01_1",
+        "black_grocery_bag.n.01_1"
+      ]
+    ],
+    [
+      "and",
+      [
+        "closed",
+        "car.n.01_1"
+      ],
+      [
+        "onfloor",
+        "canvas_grocery_bag.n.01_1",
+        "floor.n.01_1"
+      ],
+      [
+        "onfloor",
+        "black_grocery_bag.n.01_1",
+        "floor.n.01_1"
+      ]
+    ]
+  ]
+}

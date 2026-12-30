@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="95" height="40" viewBox="0 0 95 40">
+  <title>Paper</title>
+  <style>
+    svg { color: #992c35 }
+    .face { fill: #fff0ee; stroke: #bc4945 }
+    .page { fill: #fff }
+    .fold { fill: #ff9382 }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #ffb2aa }
+      .face { fill: #3d2228; stroke: #de8c82 }
+      .page { fill: #5b272f }
+      .fold { fill: #d97670 }
+    }
+  </style>
+  <path class="face" d="M.5 .5H86.8L94.5 8.2V39.5H8.2L.5 31.8Z" stroke-opacity=".7"/>
+  <g transform="translate(8 4.5)">
+    <g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      <path class="page" d="M6 5h11l5 5v16H6Z"/>
+      <path class="fold" d="M17 5v5h5Z"/>
+      <path d="M9.5 14h9m-9 4h9m-9 4h5"/>
+    </g>
+    <text x="31" y="21" textLength="44" lengthAdjust="spacingAndGlyphs" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold">Paper</text>
+  </g>
+</svg>

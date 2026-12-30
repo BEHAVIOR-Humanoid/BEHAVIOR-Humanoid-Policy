@@ -1,0 +1,52 @@
+training:
+  seed: 42
+  cudnn_deterministic: null
+  num_workers: 8
+  batch_size: 1  # Per GPU.
+  steps: 6000
+  epochs: null  # Use steps for this recipe.
+  resume_from: null
+  eval_freq: null
+  log_freq: 10
+  tolerance_s: null
+  save_checkpoint: null
+  save_freq: 2000
+  use_policy_training_preset: null
+  wandb_disable_artifact: null
+  wandb_enable: null
+  wandb_project: "behavior-humanoid-policy"
+  wandb_mode: null
+  report_to: "none"
+  num_gpus: 4
+
+  train_architecture: "lora"
+  lora_rank: 16
+  lora_alpha: 16
+  gradient_accumulation_steps: 1
+  learning_rate: 1.0e-5
+  warmup_ratio: 0.05
+  weight_decay: 1.0e-5
+  deepspeed: "zero2_offload"
+
+  num_frames: 17
+  max_chunk_size: 2
+  action_horizon: 32
+  num_frame_per_block: 2
+  num_action_per_block: 32
+  num_state_per_block: 1
+  max_action_dim: 80
+  max_state_dim: 48
+  image_width: 224
+  image_height: 224
+  frame_seqlen: 784
+  bf16: true
+  tf32: true
+  state_noise: 0.05
+
+  wan_path: null
+  tokenizer_path: null
+  pretrained_model_path: null
+
+multitask: {}
+
+constructor: {}

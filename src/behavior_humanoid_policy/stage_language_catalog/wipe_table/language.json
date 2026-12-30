@@ -1,0 +1,24 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "wipe_table",
+  "instruction": "Pick up the towel from the dining table and wipe the table clean.",
+  "scene": "restaurant",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/wipe_table/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "pickupfrom",
+      "towel.n.01_1",
+      "square_dining_table.n.01_1"
+    ],
+    [
+      "not",
+      [
+        "dusty",
+        "table_dust.n.01_1"
+      ]
+    ]
+  ]
+}

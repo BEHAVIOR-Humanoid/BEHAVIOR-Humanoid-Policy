@@ -1,0 +1,64 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "put_pizza_from_refrigerator_to_oven",
+  "instruction": "Take the serving tray with the pizza out of the refrigerator, close the refrigerator, put the serving tray inside the oven, and close the oven.",
+  "scene": "house",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/put_pizza_from_refrigerator_to_oven/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "open",
+      "french_door_refrigerator.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "black_round_tray.n.01_1",
+      "french_door_refrigerator.n.01_1"
+    ],
+    [
+      "closed",
+      "french_door_refrigerator.n.01_1"
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "electric_range.n.01_1"
+    ],
+    [
+      "open",
+      "electric_range.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "inside",
+        "black_round_tray.n.01_1",
+        "electric_range.n.01_1"
+      ],
+      [
+        "ontop",
+        "pizza.n.01_1",
+        "black_round_tray.n.01_1"
+      ]
+    ],
+    [
+      "and",
+      [
+        "closed",
+        "electric_range.n.01_1"
+      ],
+      [
+        "inside",
+        "black_round_tray.n.01_1",
+        "electric_range.n.01_1"
+      ],
+      [
+        "ontop",
+        "pizza.n.01_1",
+        "black_round_tray.n.01_1"
+      ]
+    ]
+  ]
+}

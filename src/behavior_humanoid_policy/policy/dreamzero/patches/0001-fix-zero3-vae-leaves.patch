@@ -1,0 +1,28 @@
+diff --git a/src/dreamzero/groot/vla/experiment/base.py b/src/dreamzero/groot/vla/experiment/base.py
+--- a/src/dreamzero/groot/vla/experiment/base.py
++++ b/src/dreamzero/groot/vla/experiment/base.py
+@@ -969,15 +969,11 @@ class BaseExperiment:
+         # zero1/zero2.
+-        try:
+-            from deepspeed.utils import set_z3_leaf_modules
+-            from dreamzero.groot.vla.model.dreamzero.modules.wan_video_vae import (
+-                Encoder3d, Encoder3d_38, Decoder3d, Decoder3d_38,
+-            )
+-            leaves = set_z3_leaf_modules(
+-                self.trainer.model,
+-                [Encoder3d, Encoder3d_38, Decoder3d, Decoder3d_38],
+-                raise_if_not_found=False,
+-            )
+-            mprint(f"Flagged {len(leaves)} VAE encoder/decoder module(s) as zero3 leaf (feat_cache fix; no-op for zero1/2)")
+-        except Exception as e:
+-            mprint(f"Warning: failed to set VAE z3 leaf modules: {e}")
++        from deepspeed.utils import set_z3_leaf_modules
++        from dreamzero.groot.vla.model.dreamzero.modules.wan_video_vae import (
++            Encoder3d, Encoder3d_38, Decoder3d, Decoder3d_38,
++        )
++        set_z3_leaf_modules(
++            self.trainer.model,
++            [Encoder3d, Encoder3d_38, Decoder3d, Decoder3d_38],
++        )
++        mprint("Flagged VAE encoder/decoder modules as zero3 leaves (no-op for zero1/2)")
+         # Start training.

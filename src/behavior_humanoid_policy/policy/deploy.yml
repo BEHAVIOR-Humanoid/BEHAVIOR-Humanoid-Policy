@@ -1,0 +1,11 @@
+{
+  "seed": 0,
+  "n_tries": 20,
+  "policies": {
+    "pi05":      {"action_steps": 25},
+    "gr00t":     {"action_steps": 20},
+    "psi0":      {"inference_steps": 10},
+    "xr1":       {"action_steps": 30},
+    "dreamzero": {"action_steps": 16}
+  }
+}

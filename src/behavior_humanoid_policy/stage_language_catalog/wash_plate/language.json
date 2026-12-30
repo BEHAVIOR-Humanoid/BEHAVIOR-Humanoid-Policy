@@ -1,0 +1,24 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "wash_plate",
+  "instruction": "Pick up the towel from the kitchen sink and wipe the plate in the kitchen sink until the plate is clean.",
+  "scene": "restaurant",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/wash_plate/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "pickupfrom",
+      "towel.n.01_1",
+      "double_basin_kitchen_sink.n.01_1"
+    ],
+    [
+      "not",
+      [
+        "dusty",
+        "plate_dust.n.01_1"
+      ]
+    ]
+  ]
+}

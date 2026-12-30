@@ -1,0 +1,47 @@
+training:
+  seed: 42
+  cudnn_deterministic: null
+  num_workers: 8
+  batch_size: 64  # Per GPU. Larger batches with three cameras can exceed max_length.
+  steps: 10000
+  epochs: 15.0
+  resume_from: null
+  eval_freq: null
+  log_freq: 10
+  tolerance_s: null
+  save_checkpoint: null
+  save_freq: 2000  # Single-task runs normally derive the interval from the step count.
+  use_policy_training_preset: null
+  wandb_disable_artifact: null
+  wandb_enable: false
+  wandb_project: "behavior-humanoid-policy"
+  wandb_mode: null
+
+  prefetch_factor: 4
+  num_gpus: 4
+  gradient_accumulation_steps: 1
+  learning_rate: 2.8e-5  # Scaled from 2e-5 by sqrt(256/128) for the effective batch.
+  min_learning_rate: 7.0e-6
+  warmup_steps: 500
+  weight_decay: 0.1
+
+  max_length: 20000
+  async_train: true
+  freeze_language_backbone: false
+  freeze_vision_encoder: false
+  offload_optimizer: false
+  save_total_limit: 5
+  resume: null
+
+multitask:
+  epochs: 6.0
+  save_freq: 12000
+  save_total_limit: 20
+
+# Only for direct TrainingConfig() construction. bhp-train uses training above.
+constructor:
+  num_gpus: 2
+  batch_size: 32
+  gradient_accumulation_steps: 2
+  learning_rate: 2.0e-5
+  min_learning_rate: 5.0e-6

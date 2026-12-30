@@ -1,0 +1,79 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "wash_toilet",
+  "instruction": "Pick up the toilet brush from the bathroom sink, walk to the toilet, and scrub the toilet clean with the toilet brush.",
+  "scene": "house",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/wash_toilet/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "and",
+      [
+        "pickupfrom",
+        "toilet_brush.n.01_1",
+        "single_bathroom_vanity.n.01_1"
+      ],
+      [
+        "pickupfrom",
+        "toilet_brush.n.01_1",
+        "single_bathroom_vanity.n.01_2"
+      ],
+      [
+        "pickupfrom",
+        "toilet_brush.n.01_1",
+        "single_bathroom_vanity.n.01_3"
+      ]
+    ],
+    [
+      "or",
+      [
+        "and",
+        [
+          "nextto",
+          "toilet_dirt.n.01_1",
+          "two_piece_toilet.n.01_2"
+        ],
+        [
+          "nextto",
+          "agent.n.01_1",
+          "two_piece_toilet.n.01_2"
+        ]
+      ],
+      [
+        "and",
+        [
+          "nextto",
+          "toilet_dirt.n.01_1",
+          "two_piece_toilet.n.01_3"
+        ],
+        [
+          "nextto",
+          "agent.n.01_1",
+          "two_piece_toilet.n.01_3"
+        ]
+      ],
+      [
+        "and",
+        [
+          "nextto",
+          "toilet_dirt.n.01_1",
+          "two_piece_toilet.n.01_4"
+        ],
+        [
+          "nextto",
+          "agent.n.01_1",
+          "two_piece_toilet.n.01_4"
+        ]
+      ]
+    ],
+    [
+      "not",
+      [
+        "dusty",
+        "toilet_dirt.n.01_1"
+      ]
+    ]
+  ]
+}

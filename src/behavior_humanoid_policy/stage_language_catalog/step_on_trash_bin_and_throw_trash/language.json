@@ -1,0 +1,117 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "step_on_trash_bin_and_throw_trash",
+  "instruction": "Pick up {trash#*}, walk to the pedal trash bin, step on the pedal, and throw the trash inside.",
+  "scene": "office",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/step_on_trash_bin_and_throw_trash/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "or",
+      [
+        "nextto",
+        "agent.n.01_1",
+        "office_trash.n.01_1"
+      ],
+      [
+        "nextto",
+        "agent.n.01_1",
+        "office_trash.n.01_2"
+      ]
+    ],
+    [
+      "or",
+      [
+        "pickupfrom",
+        "office_trash.n.01_1",
+        "kitchen_island.n.01_1"
+      ],
+      [
+        "pickupfrom",
+        "office_trash.n.01_2",
+        "kitchen_island.n.01_1"
+      ]
+    ],
+    [
+      "or",
+      [
+        "and",
+        [
+          "pickupfrom",
+          "office_trash.n.01_1",
+          "kitchen_island.n.01_1"
+        ],
+        [
+          "nextto",
+          "agent.n.01_1",
+          "office_trash.n.01_2"
+        ]
+      ],
+      [
+        "and",
+        [
+          "pickupfrom",
+          "office_trash.n.01_2",
+          "kitchen_island.n.01_1"
+        ],
+        [
+          "nextto",
+          "agent.n.01_1",
+          "office_trash.n.01_1"
+        ]
+      ]
+    ],
+    [
+      "and",
+      [
+        "pickupfrom",
+        "office_trash.n.01_1",
+        "kitchen_island.n.01_1"
+      ],
+      [
+        "pickupfrom",
+        "office_trash.n.01_2",
+        "kitchen_island.n.01_1"
+      ]
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "pedal_trash_bin.n.01_1"
+    ],
+    [
+      "open",
+      "pedal_trash_bin.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "inside",
+        "office_trash.n.01_1",
+        "pedal_trash_bin.n.01_1"
+      ],
+      [
+        "inside",
+        "office_trash.n.01_2",
+        "pedal_trash_bin.n.01_1"
+      ]
+    ]
+  ],
+  "roles": {
+    "trash": {
+      "kind": "list",
+      "slots": [
+        "office_trash.n.01_1",
+        "office_trash.n.01_2"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "office_trash.n.01_1",
+      "office_trash.n.01_2"
+    ]
+  ]
+}

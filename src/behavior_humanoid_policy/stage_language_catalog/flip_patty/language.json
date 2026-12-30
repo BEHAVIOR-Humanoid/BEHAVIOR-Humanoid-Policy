@@ -1,0 +1,37 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "flip_patty",
+  "instruction": "Turn on the stove, flip the burger patty over with the spatula, and let the burger patty cook on the stove.",
+  "scene": "restaurant",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/flip_patty/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "open",
+      "griddle_range_line.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "spatula.n.01_1",
+      "griddle_range_line.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "flipped",
+        "burger_meat.n.01_1"
+      ],
+      [
+        "ontop",
+        "burger_meat.n.01_1",
+        "griddle_range_line.n.01_1"
+      ]
+    ],
+    [
+      "cooked",
+      "burger_meat.n.01_1"
+    ]
+  ]
+}

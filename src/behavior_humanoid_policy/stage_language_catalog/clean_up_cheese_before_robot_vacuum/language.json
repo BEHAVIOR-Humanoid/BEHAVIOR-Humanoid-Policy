@@ -1,0 +1,32 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "clean_up_cheese_before_robot_vacuum",
+  "instruction": "Turn on the vacuum cleaner and vacuum up the slice of cheese on the floor before the robot vacuum reaches the slice of cheese.",
+  "scene": "house",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/clean_up_cheese_before_robot_vacuum/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "toggled_on",
+      "vacuum.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "vacuumed",
+        "cheese_slice.n.01_1",
+        "vacuum.n.01_1"
+      ],
+      [
+        "not",
+        [
+          "vacuumed",
+          "cheese_slice.n.01_1",
+          "robot_vacuum.n.01_1"
+        ]
+      ]
+    ]
+  ]
+}

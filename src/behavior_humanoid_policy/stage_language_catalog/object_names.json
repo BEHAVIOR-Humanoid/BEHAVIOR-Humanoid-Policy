@@ -1,0 +1,573 @@
+{
+  "schema_version": 3,
+  "categories": {
+    "broth.n.01": [
+      "box_of_chicken_broth",
+      "box_of_beef_broth"
+    ],
+    "brown_vase.n.01": [
+      "brown_vase"
+    ],
+    "carton_cube.n.01": [
+      "carton_cube"
+    ],
+    "carton_half.n.01": [
+      "carton_half"
+    ],
+    "carton_wide.n.01": [
+      "carton_wide"
+    ],
+    "ceramic_vase.n.01": [
+      "ceramic_vase"
+    ],
+    "courier_bag.n.01": [
+      "courier_bag"
+    ],
+    "cucumber.n.01": [
+      "cucumber"
+    ],
+    "cuttable_tomato.n.01": [
+      "cuttable_tomato"
+    ],
+    "drinking_glass.n.01": [
+      "beer_mug",
+      "highball_glass",
+      "pint_glass",
+      "glass_tumbler",
+      "water_glass",
+      "short_rocks_glass"
+    ],
+    "eggplant.n.01": [
+      "eggplant"
+    ],
+    "flower_pink_lily.n.01": [
+      "flower_pink_lily"
+    ],
+    "flower_red_gerbera.n.01": [
+      "flower_red_gerbera"
+    ],
+    "flower_yellow_daisy.n.01": [
+      "flower_yellow_daisy"
+    ],
+    "flower_yellow_gerbera.n.01": [
+      "flower_yellow_gerbera"
+    ],
+    "folder.n.01": [
+      "black_folder",
+      "red_folder",
+      "blue_folder",
+      "green_folder",
+      "yellow_folder"
+    ],
+    "glass_vase.n.01": [
+      "glass_vase"
+    ],
+    "glassware.n.01": [
+      "beer_mug",
+      "highball_glass",
+      "pint_glass",
+      "glass_tumbler",
+      "water_glass",
+      "short_rocks_glass",
+      "red_wine_glass",
+      "champagne_flute",
+      "wine_goblet",
+      "martini_glass",
+      "white_wine_glass"
+    ],
+    "grocery.n.01": [
+      "avocado",
+      "tomato",
+      "potato",
+      "pineapple",
+      "apple",
+      "orange",
+      "banana",
+      "boxed_drink",
+      "bag_of_romaine_lettuce",
+      "bag_of_ground_coffee",
+      "pack_of_chocolate_chip_cookies",
+      "carton_of_cheese_crackers",
+      "box_of_honey_oat_cereal",
+      "box_of_penne_pasta",
+      "box_of_crackers",
+      "box_of_instant_oatmeal",
+      "box_of_fruit_ring_cereal",
+      "bottle_of_lemonade",
+      "bottle_of_iced_tea",
+      "bottle_of_water",
+      "bottle_of_iced_coffee",
+      "can_of_lemon_lime_soda",
+      "can_of_cola"
+    ],
+    "house_toy.n.01": [
+      "yellow_taxi_toy_car",
+      "teddy_bear",
+      "building_block",
+      "toy_airplane",
+      "toy_rocket",
+      "toy_lion",
+      "toy_giraffe",
+      "toy_train"
+    ],
+    "liquor_bottle.n.01": [
+      "bottle_of_vodka",
+      "bottle_of_gin",
+      "bottle_of_bourbon",
+      "bottle_of_rum"
+    ],
+    "office_trash.n.01": [
+      "crushed_water_bottle",
+      "fast_food_cup",
+      "paper_ball"
+    ],
+    "onion.n.01": [
+      "onion"
+    ],
+    "packaged_good.n.01": [
+      "boxed_drink",
+      "bag_of_romaine_lettuce",
+      "bag_of_ground_coffee",
+      "pack_of_chocolate_chip_cookies",
+      "carton_of_cheese_crackers",
+      "box_of_honey_oat_cereal",
+      "box_of_penne_pasta",
+      "box_of_crackers",
+      "box_of_instant_oatmeal",
+      "box_of_fruit_ring_cereal",
+      "bottle_of_lemonade",
+      "bottle_of_iced_tea",
+      "bottle_of_water",
+      "bottle_of_iced_coffee",
+      "can_of_lemon_lime_soda",
+      "can_of_cola"
+    ],
+    "produce.n.01": [
+      "avocado",
+      "tomato",
+      "potato",
+      "pineapple",
+      "apple",
+      "orange",
+      "banana"
+    ],
+    "sealed_carton.n.01": [
+      "sealed_carton_cube",
+      "sealed_carton_half",
+      "sealed_carton_small",
+      "sealed_carton_wide"
+    ],
+    "sealed_carton_cube.n.01": [
+      "sealed_carton_cube"
+    ],
+    "sealed_carton_half.n.01": [
+      "sealed_carton_half"
+    ],
+    "sealed_carton_small.n.01": [
+      "sealed_carton_small"
+    ],
+    "sealed_carton_wide.n.01": [
+      "sealed_carton_wide"
+    ],
+    "shoe_basketball_sneaker_a.n.01": [
+      "shoe_basketball_sneaker_a"
+    ],
+    "shoe_basketball_sneaker_b.n.01": [
+      "shoe_basketball_sneaker_b"
+    ],
+    "shoe_canvas_high_top_a.n.01": [
+      "shoe_canvas_high_top_a"
+    ],
+    "shoe_canvas_high_top_b.n.01": [
+      "shoe_canvas_high_top_b"
+    ],
+    "shoe_high_heel_a.n.01": [
+      "shoe_high_heel_a"
+    ],
+    "shoe_high_heel_b.n.01": [
+      "shoe_high_heel_b"
+    ],
+    "shoe_low_top_sneaker_a.n.01": [
+      "shoe_low_top_sneaker_a"
+    ],
+    "shoe_low_top_sneaker_b.n.01": [
+      "shoe_low_top_sneaker_b"
+    ],
+    "shoe_soccer_cleat_a.n.01": [
+      "shoe_soccer_cleat_a"
+    ],
+    "shoe_soccer_cleat_b.n.01": [
+      "shoe_soccer_cleat_b"
+    ],
+    "stemware.n.01": [
+      "red_wine_glass",
+      "champagne_flute",
+      "wine_goblet",
+      "martini_glass",
+      "white_wine_glass"
+    ],
+    "vegetable_piece_aa.n.01": [
+      "cucumber_aa",
+      "eggplant_aa",
+      "onion_aa",
+      "cuttable_tomato_aa"
+    ],
+    "vegetable_piece_ab.n.01": [
+      "cucumber_ab",
+      "eggplant_ab",
+      "onion_ab",
+      "cuttable_tomato_ab"
+    ],
+    "vegetable_piece_ba.n.01": [
+      "cucumber_ba",
+      "eggplant_ba",
+      "onion_ba",
+      "cuttable_tomato_ba"
+    ],
+    "vegetable_piece_bb.n.01": [
+      "cucumber_bb",
+      "eggplant_bb",
+      "onion_bb",
+      "cuttable_tomato_bb"
+    ],
+    "workshop_tool.n.01": [
+      "angle_grinder",
+      "drill_green",
+      "drill_yellow",
+      "flashlight",
+      "wooden_hammer",
+      "monkey_wrench",
+      "oil_can",
+      "tape_gun"
+    ]
+  },
+  "assets": {
+    "angle_grinder": {
+      "name": "angle grinder"
+    },
+    "apple": {
+      "name": "apple"
+    },
+    "avocado": {
+      "name": "avocado"
+    },
+    "bag_of_ground_coffee": {
+      "name": "bag of ground coffee"
+    },
+    "bag_of_romaine_lettuce": {
+      "name": "bag of romaine lettuce"
+    },
+    "banana": {
+      "name": "banana"
+    },
+    "beer_mug": {
+      "name": "beer mug"
+    },
+    "black_folder": {
+      "name": "black folder"
+    },
+    "blue_folder": {
+      "name": "blue folder"
+    },
+    "bottle_of_bourbon": {
+      "name": "bottle of bourbon"
+    },
+    "bottle_of_gin": {
+      "name": "bottle of gin"
+    },
+    "bottle_of_iced_coffee": {
+      "name": "bottle of iced coffee"
+    },
+    "bottle_of_iced_tea": {
+      "name": "bottle of iced tea"
+    },
+    "bottle_of_lemonade": {
+      "name": "bottle of lemonade"
+    },
+    "bottle_of_rum": {
+      "name": "bottle of rum"
+    },
+    "bottle_of_vodka": {
+      "name": "bottle of vodka"
+    },
+    "bottle_of_water": {
+      "name": "bottle of water"
+    },
+    "box_of_beef_broth": {
+      "name": "box of beef broth"
+    },
+    "box_of_chicken_broth": {
+      "name": "box of chicken broth"
+    },
+    "box_of_crackers": {
+      "name": "box of crackers"
+    },
+    "box_of_fruit_ring_cereal": {
+      "name": "box of fruit ring cereal"
+    },
+    "box_of_honey_oat_cereal": {
+      "name": "box of honey oat cereal"
+    },
+    "box_of_instant_oatmeal": {
+      "name": "box of instant oatmeal"
+    },
+    "box_of_penne_pasta": {
+      "name": "box of penne pasta"
+    },
+    "boxed_drink": {
+      "name": "box of milk"
+    },
+    "brown_vase": {
+      "name": "brown vase"
+    },
+    "building_block": {
+      "name": "letter block"
+    },
+    "can_of_cola": {
+      "name": "can of coca cola"
+    },
+    "can_of_lemon_lime_soda": {
+      "name": "can of sprite"
+    },
+    "carton_cube": {
+      "name": "cube cardboard box"
+    },
+    "carton_half": {
+      "name": "small cardboard box"
+    },
+    "carton_of_cheese_crackers": {
+      "name": "bag of cheese crackers"
+    },
+    "carton_wide": {
+      "name": "large cardboard box"
+    },
+    "ceramic_vase": {
+      "name": "blue and white ceramic vase"
+    },
+    "champagne_flute": {
+      "name": "champagne flute"
+    },
+    "courier_bag": {
+      "name": "courier bag"
+    },
+    "crushed_water_bottle": {
+      "name": "crushed water bottle"
+    },
+    "cucumber": {
+      "name": "cucumber"
+    },
+    "cucumber_aa": {
+      "name": "quarter cucumber"
+    },
+    "cucumber_ab": {
+      "name": "quarter cucumber"
+    },
+    "cucumber_ba": {
+      "name": "quarter cucumber"
+    },
+    "cucumber_bb": {
+      "name": "quarter cucumber"
+    },
+    "cuttable_tomato": {
+      "name": "tomato"
+    },
+    "cuttable_tomato_aa": {
+      "name": "quarter tomato"
+    },
+    "cuttable_tomato_ab": {
+      "name": "quarter tomato"
+    },
+    "cuttable_tomato_ba": {
+      "name": "quarter tomato"
+    },
+    "cuttable_tomato_bb": {
+      "name": "quarter tomato"
+    },
+    "drill_green": {
+      "name": "green drill"
+    },
+    "drill_yellow": {
+      "name": "yellow drill"
+    },
+    "eggplant": {
+      "name": "eggplant"
+    },
+    "eggplant_aa": {
+      "name": "quarter eggplant"
+    },
+    "eggplant_ab": {
+      "name": "quarter eggplant"
+    },
+    "eggplant_ba": {
+      "name": "quarter eggplant"
+    },
+    "eggplant_bb": {
+      "name": "quarter eggplant"
+    },
+    "fast_food_cup": {
+      "name": "McDonald's cup"
+    },
+    "flashlight": {
+      "name": "flashlight"
+    },
+    "flower_pink_lily": {
+      "name": "pink lily"
+    },
+    "flower_red_gerbera": {
+      "name": "red gerbera"
+    },
+    "flower_yellow_daisy": {
+      "name": "yellow daisy"
+    },
+    "flower_yellow_gerbera": {
+      "name": "yellow gerbera"
+    },
+    "glass_tumbler": {
+      "name": "glass tumbler"
+    },
+    "glass_vase": {
+      "name": "glass vase"
+    },
+    "green_folder": {
+      "name": "green folder"
+    },
+    "highball_glass": {
+      "name": "highball glass"
+    },
+    "martini_glass": {
+      "name": "martini glass"
+    },
+    "monkey_wrench": {
+      "name": "pipe wrench"
+    },
+    "oil_can": {
+      "name": "oil can"
+    },
+    "onion": {
+      "name": "onion"
+    },
+    "onion_aa": {
+      "name": "quarter onion"
+    },
+    "onion_ab": {
+      "name": "quarter onion"
+    },
+    "onion_ba": {
+      "name": "quarter onion"
+    },
+    "onion_bb": {
+      "name": "quarter onion"
+    },
+    "orange": {
+      "name": "orange"
+    },
+    "pack_of_chocolate_chip_cookies": {
+      "name": "pack of chocolate chip cookies"
+    },
+    "paper_ball": {
+      "name": "paper ball"
+    },
+    "pineapple": {
+      "name": "pineapple"
+    },
+    "pint_glass": {
+      "name": "pint glass"
+    },
+    "potato": {
+      "name": "potato"
+    },
+    "red_folder": {
+      "name": "red folder"
+    },
+    "red_wine_glass": {
+      "name": "red wine glass"
+    },
+    "sealed_carton_cube": {
+      "name": "cube cardboard box"
+    },
+    "sealed_carton_half": {
+      "name": "small cardboard box"
+    },
+    "sealed_carton_small": {
+      "name": "small cube cardboard box"
+    },
+    "sealed_carton_wide": {
+      "name": "large cardboard box"
+    },
+    "shoe_basketball_sneaker_a": {
+      "name": "basketball shoe"
+    },
+    "shoe_basketball_sneaker_b": {
+      "name": "basketball shoe"
+    },
+    "shoe_canvas_high_top_a": {
+      "name": "blue sneaker"
+    },
+    "shoe_canvas_high_top_b": {
+      "name": "blue sneaker"
+    },
+    "shoe_high_heel_a": {
+      "name": "high heel"
+    },
+    "shoe_high_heel_b": {
+      "name": "high heel"
+    },
+    "shoe_low_top_sneaker_a": {
+      "name": "beige sneaker"
+    },
+    "shoe_low_top_sneaker_b": {
+      "name": "beige sneaker"
+    },
+    "shoe_soccer_cleat_a": {
+      "name": "soccer cleat"
+    },
+    "shoe_soccer_cleat_b": {
+      "name": "soccer cleat"
+    },
+    "short_rocks_glass": {
+      "name": "rocks glass"
+    },
+    "tape_gun": {
+      "name": "tape gun"
+    },
+    "teddy_bear": {
+      "name": "teddy bear"
+    },
+    "tomato": {
+      "name": "tomato"
+    },
+    "toy_airplane": {
+      "name": "toy airplane"
+    },
+    "toy_giraffe": {
+      "name": "toy giraffe"
+    },
+    "toy_lion": {
+      "name": "toy lion"
+    },
+    "toy_rocket": {
+      "name": "toy rocket"
+    },
+    "toy_train": {
+      "name": "toy train"
+    },
+    "water_glass": {
+      "name": "water glass"
+    },
+    "white_wine_glass": {
+      "name": "stemmed glass"
+    },
+    "wine_goblet": {
+      "name": "wine goblet"
+    },
+    "wooden_hammer": {
+      "name": "hammer"
+    },
+    "yellow_folder": {
+      "name": "yellow folder"
+    },
+    "yellow_taxi_toy_car": {
+      "name": "yellow toy car"
+    }
+  }
+}

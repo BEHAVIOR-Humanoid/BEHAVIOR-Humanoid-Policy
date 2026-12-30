@@ -1,0 +1,51 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "kick_box_into_zone",
+  "instruction": "Kick the {box} into the marked area on the floor.",
+  "scene": "warehouse",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/kick_box_into_zone/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "or",
+      [
+        "inside",
+        "sealed_carton_cube.n.01_1",
+        "zone_marking.n.01_1"
+      ],
+      [
+        "inside",
+        "sealed_carton_half.n.01_1",
+        "zone_marking.n.01_1"
+      ],
+      [
+        "inside",
+        "sealed_carton_wide.n.01_1",
+        "zone_marking.n.01_1"
+      ]
+    ]
+  ],
+  "roles": {
+    "box": {
+      "kind": "single",
+      "slots": [
+        "sealed_carton_cube.n.01_1",
+        "sealed_carton_half.n.01_1",
+        "sealed_carton_wide.n.01_1"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "sealed_carton_wide.n.01_1"
+    ],
+    [
+      "sealed_carton_half.n.01_1"
+    ],
+    [
+      "sealed_carton_cube.n.01_1"
+    ]
+  ]
+}

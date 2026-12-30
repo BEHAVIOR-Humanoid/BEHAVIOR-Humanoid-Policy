@@ -1,0 +1,43 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+.local/
+outputs/
+logs/*
+!logs/.gitkeep
+data/
+!/src/behavior_humanoid_policy/data/
+datasets/
+collected_data/
+*.zarr/
+
+lerobot_dataset/
+lerobot_dataset.next/
+lerobot_json_dataset_retry/
+/lerobot_json_xrt_dataset/
+
+# Local bulk run storage and checkout synchronization metadata.
+/runs
+/.bhp-synced-commit
+
+logs/
+test_data_lw/
+converted_data_lerobot_lw/
+outputs_lw/
+
+# policy/pi05/prepare_base.py bakes a ~14 GB pi0.5 checkpoint here.
+checkpoints/
+/bhp.toml
+.bhp-dev/
+
+# Per-person editor settings.
+.vscode/
+
+# Slurm job logs
+slurm-*.out

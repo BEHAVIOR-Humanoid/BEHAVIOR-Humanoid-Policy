@@ -1,0 +1,68 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "pick_up_tool_from_table_to_box",
+  "instruction": "Pick up the {tool} from the steel work table and put the {tool} in the toolbox on the workbench.",
+  "scene": "warehouse",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/pick_up_tool_from_table_to_box/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "nextto",
+      "agent.n.01_1",
+      "workshop_tool.n.01_1"
+    ],
+    [
+      "or",
+      [
+        "pickupfrom",
+        "workshop_tool.n.01_1",
+        "steel_table.n.01_1"
+      ],
+      [
+        "pickupfrom",
+        "workshop_tool.n.01_1",
+        "steel_table.n.01_2"
+      ],
+      [
+        "pickupfrom",
+        "workshop_tool.n.01_1",
+        "steel_table.n.01_3"
+      ],
+      [
+        "pickupfrom",
+        "workshop_tool.n.01_1",
+        "steel_table.n.01_4"
+      ],
+      [
+        "pickupfrom",
+        "workshop_tool.n.01_1",
+        "steel_table.n.01_5"
+      ]
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "tool_box.n.01_1"
+    ],
+    [
+      "inside",
+      "workshop_tool.n.01_1",
+      "tool_box.n.01_1"
+    ]
+  ],
+  "roles": {
+    "tool": {
+      "kind": "single",
+      "slots": [
+        "workshop_tool.n.01_1"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "workshop_tool.n.01_1"
+    ]
+  ]
+}

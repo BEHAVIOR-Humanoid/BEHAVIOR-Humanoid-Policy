@@ -1,0 +1,54 @@
+training:
+  seed: null  # This trainer does not expose the dataset seed.
+  cudnn_deterministic: null
+  num_workers: 8
+  batch_size: 1536  # Global batch across all GPUs.
+  steps: 40000
+  epochs: 20.0
+  resume_from: null
+  eval_freq: null
+  log_freq: null
+  tolerance_s: null
+  save_checkpoint: null
+  save_freq: 10000  # Single-task runs normally derive the interval from the step count.
+  use_policy_training_preset: null
+  wandb_disable_artifact: null
+  wandb_enable: false
+  wandb_project: "behavior-humanoid-policy"
+  wandb_mode: null
+
+  base_model_path: "nvidia/GR00T-N1.7-3B"
+  embodiment_tag: "NEW_EMBODIMENT"
+  modality_config_path: null
+  tune_llm: false
+  tune_visual: false
+  tune_projector: true
+  tune_diffusion_model: true
+
+  learning_rate: 0.000122  # Scaled from 1e-4 by sqrt(1536/1024) for the effective batch.
+  gradient_accumulation_steps: 1
+  weight_decay: 1.0e-5
+  warmup_ratio: 0.05
+
+  state_dropout_prob: 0.2
+  color_jitter: [0.3, 0.4, 0.5, 0.08]
+  shard_size: 1024
+  episode_sampling_rate: 0.01
+  num_shards_per_epoch: 100000
+  num_gpus: 4
+  save_total_limit: 5
+
+  action_horizon: 40
+  backbone_model_name: "nvidia/Cosmos-Reason2-2B"
+  state_noise: 0.05
+
+multitask:
+  epochs: 15.0
+  save_freq: 10000
+  save_total_limit: 20
+
+# Only for direct TrainingConfig() construction. bhp-train uses training above.
+constructor:
+  num_gpus: 2
+  batch_size: 256
+  learning_rate: 1.0e-5

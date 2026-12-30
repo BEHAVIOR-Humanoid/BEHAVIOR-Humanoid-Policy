@@ -1,0 +1,24 @@
+--- a/src/dreamzero/groot/vla/model/dreamzero/transform/dreamzero_cotrain.py
++++ b/src/dreamzero/groot/vla/model/dreamzero/transform/dreamzero_cotrain.py
+@@ -110,2 +110,5 @@
+-                    if num_views > 1 and elem["embodiment_id"] == embodiment_tag_mapping[EmbodimentTag.AGIBOT.value]:
++                    if num_views > 1 and elem["embodiment_id"] in (
++                        embodiment_tag_mapping[EmbodimentTag.AGIBOT.value],
++                        embodiment_tag_mapping.get(EmbodimentTag.PSIX_G1_SONIC_NECK.value),
++                    ):
+                         processed_item = "A multi-view video shows that a robot " + processed_item.lower() + " The video is split into four views: The top-left view shows the camera view from the robot's head, the top-right view shows the camera view from the right hand, the bottom-left view shows the camera view from the left hand, and the bottom-right view is a black screen (inactive view). The robot " + processed_item.lower()
+@@ -138,2 +141,5 @@
+-                    if num_views > 1 and elem["embodiment_id"] == embodiment_tag_mapping[EmbodimentTag.AGIBOT.value]:
++                    if num_views > 1 and elem["embodiment_id"] in (
++                        embodiment_tag_mapping[EmbodimentTag.AGIBOT.value],
++                        embodiment_tag_mapping.get(EmbodimentTag.PSIX_G1_SONIC_NECK.value),
++                    ):
+                         item = "A multi-view video shows that a robot " + str(item).lower() + " The video is split into four views: The top-left view shows the camera view from the robot's head, the top-right view shows the camera view from the right hand, the bottom-left view shows the camera view from the left hand, and the bottom-right view is a black screen (inactive view). The robot " + str(item).lower()
+@@ -641,4 +647,5 @@
+         data_split_processed = [self.apply_single(elem) for elem in data_split]
+-        return collate(data_split_processed, self.tokenizer, self.num_views, self.embodiment_tag_mapping)
+-
++        views = data["video"].shape[2] if self.embodiment_tag == EmbodimentTag.PSIX_G1_SONIC_NECK else self.num_views
++        return collate(data_split_processed, self.tokenizer, views, self.embodiment_tag_mapping)
++
+     def apply(self, data: dict) -> dict:

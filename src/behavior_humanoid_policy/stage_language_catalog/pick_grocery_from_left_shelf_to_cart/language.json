@@ -1,0 +1,138 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "pick_grocery_from_left_shelf_to_cart",
+  "instruction": "Push the shopping cart to the {grocery} on the left aisle shelf, pick up the {grocery}, and put the {grocery} inside the shopping cart.",
+  "scene": "supermarket",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/pick_grocery_from_left_shelf_to_cart/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "grasped",
+      "shopping_cart.n.01_1"
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "packaged_good.n.01_1"
+    ],
+    [
+      "or",
+      [
+        "and",
+        [
+          "sampled",
+          "aisle_shelf.n.01_1"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "aisle_shelf.n.01_1"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "aisle_shelf.n.01_2"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "aisle_shelf.n.01_2"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "aisle_shelf.n.01_3"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "aisle_shelf.n.01_3"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "aisle_shelf.n.01_4"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "aisle_shelf.n.01_4"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "aisle_shelf.n.01_5"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "aisle_shelf.n.01_5"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "aisle_shelf.n.01_6"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "aisle_shelf.n.01_6"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "aisle_shelf.n.01_7"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "aisle_shelf.n.01_7"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "aisle_shelf.n.01_8"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "aisle_shelf.n.01_8"
+        ]
+      ]
+    ],
+    [
+      "inside",
+      "packaged_good.n.01_1",
+      "shopping_cart.n.01_1"
+    ]
+  ],
+  "roles": {
+    "grocery": {
+      "kind": "single",
+      "slots": [
+        "packaged_good.n.01_1"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "packaged_good.n.01_1"
+    ]
+  ]
+}

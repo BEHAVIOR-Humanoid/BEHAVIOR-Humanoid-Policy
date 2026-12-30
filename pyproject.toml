@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "behavior-humanoid-policy"
+version = "0.1.0"
+description = "Train humanoid policies from LeRobot v3.0 datasets and evaluate checkpoints in simulation."
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+dependencies = [
+    "lerobot==0.5.1",
+    "msgpack>=1.0",
+    "numpy>=1.24",
+    "pillow>=10",
+    "pyzmq>=25",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+pi05 = ["lerobot[pi]"]
+
+[project.scripts]
+bhp-dataset = "behavior_humanoid_policy.dataset:main"
+bhp-infer = "behavior_humanoid_policy.infer:main"
+bhp-convert-psi0 = "behavior_humanoid_policy.policy.psi0.convert:main"
+bhp-convert-gr00t = "behavior_humanoid_policy.policy.gr00t.convert:main"
+bhp-convert-xr1 = "behavior_humanoid_policy.policy.xr1.convert:main"
+bhp-train = "behavior_humanoid_policy.train:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"behavior_humanoid_policy" = ["stage_language_catalog/*/language.json", "stage_language_catalog/object_names.json"]
+"behavior_humanoid_policy.policy" = ["*/train.yaml", "deploy.yml", "dreamzero/configs/g1_bh.yaml"]

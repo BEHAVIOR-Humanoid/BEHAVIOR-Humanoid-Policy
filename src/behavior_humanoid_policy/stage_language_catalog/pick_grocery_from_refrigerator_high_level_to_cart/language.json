@@ -1,0 +1,114 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "pick_grocery_from_refrigerator_high_level_to_cart",
+  "instruction": "Push the shopping cart to the refrigerator, open the door, take the {grocery} from the upper shelf, and put the {grocery} inside the shopping cart.",
+  "scene": "supermarket",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/pick_grocery_from_refrigerator_high_level_to_cart/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "grasped",
+      "shopping_cart.n.01_1"
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "packaged_good.n.01_1"
+    ],
+    [
+      "or",
+      [
+        "and",
+        [
+          "sampled",
+          "glass_door_display_fridge.n.01_1"
+        ],
+        [
+          "open",
+          "glass_door_display_fridge.n.01_1"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "glass_door_display_fridge.n.01_2"
+        ],
+        [
+          "open",
+          "glass_door_display_fridge.n.01_2"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "glass_door_display_fridge.n.01_3"
+        ],
+        [
+          "open",
+          "glass_door_display_fridge.n.01_3"
+        ]
+      ]
+    ],
+    [
+      "or",
+      [
+        "and",
+        [
+          "sampled",
+          "glass_door_display_fridge.n.01_1"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "glass_door_display_fridge.n.01_1"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "glass_door_display_fridge.n.01_2"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "glass_door_display_fridge.n.01_2"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "glass_door_display_fridge.n.01_3"
+        ],
+        [
+          "pickupfrom",
+          "packaged_good.n.01_1",
+          "glass_door_display_fridge.n.01_3"
+        ]
+      ]
+    ],
+    [
+      "inside",
+      "packaged_good.n.01_1",
+      "shopping_cart.n.01_1"
+    ]
+  ],
+  "roles": {
+    "grocery": {
+      "kind": "single",
+      "slots": [
+        "packaged_good.n.01_1"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "packaged_good.n.01_1"
+    ]
+  ]
+}

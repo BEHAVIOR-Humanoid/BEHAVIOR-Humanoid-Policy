@@ -1,0 +1,52 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "tap_beer",
+  "instruction": "Pick up the {glass} from the bar counter, fill the {glass} with beer from the tap, and put the {glass} back on the bar counter.",
+  "scene": "restaurant",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/tap_beer/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "pickupfrom",
+      "drinking_glass.n.01_1",
+      "bar_counter.n.01_1"
+    ],
+    [
+      "open",
+      "beer_tower.n.01_1"
+    ],
+    [
+      "filled",
+      "drinking_glass.n.01_1",
+      "beer_tower.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "ontop",
+        "drinking_glass.n.01_1",
+        "bar_counter.n.01_1"
+      ],
+      [
+        "release",
+        "agent.n.01_1",
+        "drinking_glass.n.01_1"
+      ]
+    ]
+  ],
+  "roles": {
+    "glass": {
+      "kind": "single",
+      "slots": [
+        "drinking_glass.n.01_1"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "drinking_glass.n.01_1"
+    ]
+  ]
+}

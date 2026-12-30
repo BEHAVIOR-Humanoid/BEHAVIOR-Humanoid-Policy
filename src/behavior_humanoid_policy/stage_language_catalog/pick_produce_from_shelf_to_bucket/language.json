@@ -1,0 +1,78 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "pick_produce_from_shelf_to_bucket",
+  "instruction": "Pick up the shopping basket, walk to the {produce} on the shelf, pick up the {produce}, and put the {produce} inside the shopping basket.",
+  "scene": "supermarket",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/pick_produce_from_shelf_to_bucket/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "nextto",
+      "agent.n.01_1",
+      "produce.n.01_1"
+    ],
+    [
+      "or",
+      [
+        "pickupfrom",
+        "produce.n.01_1",
+        "wide_shelf.n.01_1"
+      ],
+      [
+        "pickupfrom",
+        "produce.n.01_1",
+        "wide_shelf.n.01_2"
+      ],
+      [
+        "pickupfrom",
+        "produce.n.01_1",
+        "wide_shelf.n.01_3"
+      ],
+      [
+        "pickupfrom",
+        "produce.n.01_1",
+        "wide_shelf.n.01_4"
+      ],
+      [
+        "pickupfrom",
+        "produce.n.01_1",
+        "wide_shelf.n.01_5"
+      ],
+      [
+        "pickupfrom",
+        "produce.n.01_1",
+        "produce_island.n.01_1"
+      ],
+      [
+        "pickupfrom",
+        "produce.n.01_1",
+        "produce_island.n.01_2"
+      ],
+      [
+        "pickupfrom",
+        "produce.n.01_1",
+        "produce_island.n.01_3"
+      ]
+    ],
+    [
+      "inside",
+      "produce.n.01_1",
+      "shopping_basket.n.01_1"
+    ]
+  ],
+  "roles": {
+    "produce": {
+      "kind": "single",
+      "slots": [
+        "produce.n.01_1"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "produce.n.01_1"
+    ]
+  ]
+}

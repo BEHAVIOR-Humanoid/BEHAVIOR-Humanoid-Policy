@@ -1,0 +1,68 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "make_coffee",
+  "instruction": "Tamp the coffee and attach the portafilter, fill the black mug with coffee, and put the black mug on the kitchen island.",
+  "scene": "office",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/make_coffee/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "pickupfrom",
+      "tamper.n.01_1",
+      "coffee_machine.n.01_1"
+    ],
+    [
+      "inside",
+      "tamper.n.01_1",
+      "portafilter.n.01_1"
+    ],
+    [
+      "not",
+      [
+        "inside",
+        "tamper.n.01_1",
+        "portafilter.n.01_1"
+      ]
+    ],
+    [
+      "attached",
+      "portafilter.n.01_1",
+      "coffee_machine.n.01_1"
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "dishwasher.n.01_1"
+    ],
+    [
+      "open",
+      "dishwasher.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "black_mug.n.01_1",
+      "dishwasher.n.01_1"
+    ],
+    [
+      "closed",
+      "dishwasher.n.01_1"
+    ],
+    [
+      "under",
+      "black_mug.n.01_1",
+      "portafilter.n.01_1"
+    ],
+    [
+      "filled",
+      "black_mug.n.01_1",
+      "portafilter.n.01_1"
+    ],
+    [
+      "ontop",
+      "black_mug.n.01_1",
+      "kitchen_island.n.01_1"
+    ]
+  ]
+}

@@ -1,0 +1,76 @@
+training:
+  seed: 1000
+  cudnn_deterministic: null
+  num_workers: 8
+  batch_size: 400  # Per GPU.
+  steps: 5000
+  epochs: 20.0
+  resume_from: null
+  eval_freq: 0  # Keep off for datasets without a validation split.
+  log_freq: 100
+  tolerance_s: null
+  save_checkpoint: null
+  save_freq: 2000  # Single-task runs normally derive the interval from the step count.
+  use_policy_training_preset: null
+  wandb_disable_artifact: null
+  wandb_enable: null
+  wandb_project: "behavior-humanoid-policy"
+  wandb_mode: null
+  num_gpus: 4
+
+  train_name: "finetune"
+  data_parallel: "ddp"
+  mixed_precision: "bf16"
+  gradient_accumulation_steps: 2
+  learning_rate: 0.000118  # Tuned for the four-GPU reference batch of 3200.
+  warmup_steps: 500
+  warmup_ratio: "None"  # Literal "None" disables the ratio while warmup_steps is set.
+  lr_scheduler_type: "cosine"
+  weight_decay: 1.0e-6
+  betas: [0.95, 0.999]
+  max_grad_norm: 1.0
+  max_checkpoints_to_keep: 5
+  val_num_batches: 20
+  val_batch_size: 16
+  report_to: "None"  # tyro parses the literal None as no tracker.
+
+  dataset_name: "sonic"
+  repack_action_chunk_size: 50
+  repack_pad_action_dim: 80
+  repack_pad_state_dim: 48
+  num_past_frames: 0
+  action_keys: ["action.body_token", "action[:14]", "action.neck"]
+  stat_action_keys: ["action.body_token", "action[:14]", "action.neck"]
+
+  action_norm_type: "bounds"
+  field_pad_action_dim: 80
+  field_pad_state_dim: 48
+  normalize_state: true
+  img_aug: true
+  resize_size: [224, 224]
+  center_crop_size: [224, 224]
+
+  noise_scheduler: "flow"
+  train_diffusion_steps: 1000
+  eval_diffusion_steps: 10
+  n_conditions: 0
+  action_dim: 80
+  odim: 48
+  action_chunk_size: 50
+  action_exec_horizon: 50
+  observation_horizon: 1
+  view_feature_dim: 2048
+  rtc: false
+  max_delay: 13
+
+  model_name_or_path: null
+  pretrained_action_header_path: null
+
+multitask: {}
+
+# Only for direct TrainingConfig() construction. bhp-train uses training above.
+constructor:
+  num_gpus: 2
+  batch_size: 288
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0001

@@ -1,0 +1,44 @@
+Optional train-time proprio noise via GR00T_STATE_NOISE env (normalized space,
+training only).
+---
+ gr00t/experiment/launch_finetune.py             | 3 ++-
+ gr00t/model/gr00t_n1d7/processing_gr00t_n1d7.py | 9 +++++++++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/gr00t/experiment/launch_finetune.py b/gr00t/experiment/launch_finetune.py
+index 0c84850..6fe9eef 100644
+--- a/gr00t/experiment/launch_finetune.py
++++ b/gr00t/experiment/launch_finetune.py
+@@ -87,7 +87,8 @@ if __name__ == "__main__":
+ 
+     config.model.load_bf16 = False
+     config.model.reproject_vision = False
+-    config.model.model_name = "nvidia/Cosmos-Reason2-2B"
++    # Behavior-Humanoid: allow an ungated Qwen3-VL backbone name (same architecture/tokenizer) via env.
++    config.model.model_name = os.environ.get("GR00T_BACKBONE_MODEL_NAME", "nvidia/Cosmos-Reason2-2B")
+     config.model.backbone_trainable_params_fp32 = True
+     config.model.use_relative_action = True
+ 
+diff --git a/gr00t/model/gr00t_n1d7/processing_gr00t_n1d7.py b/gr00t/model/gr00t_n1d7/processing_gr00t_n1d7.py
+index 30155dc..51ae5eb 100644
+--- a/gr00t/model/gr00t_n1d7/processing_gr00t_n1d7.py
++++ b/gr00t/model/gr00t_n1d7/processing_gr00t_n1d7.py
+@@ -556,6 +556,15 @@ class Gr00tN1d7Processor(BaseProcessor):
+             normalized_states = torch.cat(
+                 [torch.from_numpy(norm_state_dict[key]) for key in state_keys], dim=-1
+             )
++
++        # Behavior-Humanoid: optional train-time Gaussian proprio noise in
++        # normalized space (GR00T_STATE_NOISE = fraction of each dim's scale).
++        _bh_noise = float(os.environ.get("GR00T_STATE_NOISE", "0") or 0)
++        if _bh_noise > 0 and self.training:
++            if not getattr(self, "_bh_noise_logged", False):
++                print(f"[gr00t processing] train-time proprio noise N(0, {_bh_noise}) (normalized space)", flush=True)
++                self._bh_noise_logged = True
++            normalized_states = normalized_states + torch.randn_like(normalized_states.float()) * _bh_noise
+         normalized_states = torch.cat(
+             [
+                 normalized_states,
+-- 
+2.43.0
+

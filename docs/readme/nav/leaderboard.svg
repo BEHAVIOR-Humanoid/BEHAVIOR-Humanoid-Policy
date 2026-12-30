@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="139" height="40" viewBox="0 0 139 40">
+  <title>Leaderboard</title>
+  <style>
+    svg { color: #182339 }
+    .face { fill: #f2eeff; stroke: #7959bb }
+    text { fill: #55359b }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #dce6f6 }
+      .face { fill: #2b2243; stroke: #a792dc }
+      text { fill: #f0f5fa }
+    }
+  </style>
+  <path class="face" d="M.5 .5H130.8L138.5 8.2V39.5H8.2L.5 31.8Z" stroke-opacity=".7"/>
+  <g transform="translate(10 4.5)">
+  <g transform="translate(1.5 3.5) scale(.75)">
+    <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M8 6H2l2 8 7 3m13-11h6l-2 8-7 3" fill="#fff1bb"/>
+      <path d="M13 17h6v7h-6Z" fill="#f79529"/>
+      <path d="M7 4h18q0 15-9 16Q7 19 7 4Z" fill="#ffca40"/>
+      <path d="M9 6h3l1 8q-3-2-4-8Z" fill="#fff4b7" stroke="none"/>
+      <path d="m15 9 2-1v6" stroke="#9e4905" stroke-width="2.2"/>
+      <path d="M9 24h14l2 5H7Z" fill="#4986ea"/>
+    </g>
+  </g>
+  <text x="28.5" y="21" textLength="89" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold">Leaderboard</text>
+  </g>
+</svg>

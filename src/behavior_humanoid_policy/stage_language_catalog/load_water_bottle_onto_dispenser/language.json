@@ -1,0 +1,38 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "load_water_bottle_onto_dispenser",
+  "instruction": "Pick up the water jug from the floor and put the water jug on the water dispenser.",
+  "scene": "office",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/load_water_bottle_onto_dispenser/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "or",
+      [
+        "pickupfrom",
+        "water_jug.n.01_2",
+        "floor.n.01_1"
+      ],
+      [
+        "pickupfrom",
+        "water_jug.n.01_1",
+        "floor.n.01_1"
+      ]
+    ],
+    [
+      "and",
+      [
+        "attached",
+        "water_jug.n.01_2",
+        "water_dispenser.n.01_1"
+      ],
+      [
+        "attached",
+        "water_jug.n.01_1",
+        "water_dispenser.n.01_2"
+      ]
+    ]
+  ]
+}

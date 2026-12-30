@@ -1,0 +1,85 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "make_soup",
+  "instruction": "Pour from the {broth} into the cooking pot with the {pieces}, put the cooking pot on the stove, and turn on the stove to cook the soup.",
+  "scene": "restaurant",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/make_soup/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "pickupfrom",
+      "broth.n.01_1",
+      "long_dining_table.n.01_1"
+    ],
+    [
+      "filled",
+      "pot.n.01_1",
+      "broth.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "pot.n.01_1",
+      "long_dining_table.n.01_1"
+    ],
+    [
+      "ontop",
+      [
+        "top"
+      ],
+      "pot.n.01_1",
+      "gas_cooking_range.n.01_1"
+    ],
+    [
+      "open",
+      "gas_cooking_range.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "cooked",
+        "vegetable_piece_aa.n.01_1"
+      ],
+      [
+        "cooked",
+        "vegetable_piece_ab.n.01_1"
+      ],
+      [
+        "cooked",
+        "vegetable_piece_ba.n.01_1"
+      ],
+      [
+        "cooked",
+        "vegetable_piece_bb.n.01_1"
+      ]
+    ]
+  ],
+  "roles": {
+    "broth": {
+      "kind": "single",
+      "slots": [
+        "broth.n.01_1"
+      ]
+    },
+    "pieces": {
+      "kind": "group",
+      "slots": [
+        "vegetable_piece_aa.n.01_1",
+        "vegetable_piece_ab.n.01_1",
+        "vegetable_piece_ba.n.01_1",
+        "vegetable_piece_bb.n.01_1"
+      ],
+      "generic": "vegetables"
+    }
+  },
+  "allowed_slots": [
+    [
+      "broth.n.01_1",
+      "vegetable_piece_aa.n.01_1",
+      "vegetable_piece_ab.n.01_1",
+      "vegetable_piece_ba.n.01_1",
+      "vegetable_piece_bb.n.01_1"
+    ]
+  ]
+}

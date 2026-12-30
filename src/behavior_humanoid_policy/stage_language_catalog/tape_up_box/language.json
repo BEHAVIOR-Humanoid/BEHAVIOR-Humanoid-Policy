@@ -1,0 +1,109 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "tape_up_box",
+  "instruction": "Close the {box} on the steel work table and seal the box with the tape gun.",
+  "scene": "warehouse",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/tape_up_box/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "and",
+      [
+        "or",
+        [
+          "absent",
+          "carton_cube.n.01_1"
+        ],
+        [
+          "closed",
+          "carton_cube.n.01_1"
+        ]
+      ],
+      [
+        "or",
+        [
+          "absent",
+          "carton_half.n.01_1"
+        ],
+        [
+          "closed",
+          "carton_half.n.01_1"
+        ]
+      ],
+      [
+        "or",
+        [
+          "absent",
+          "carton_wide.n.01_1"
+        ],
+        [
+          "closed",
+          "carton_wide.n.01_1"
+        ]
+      ]
+    ],
+    [
+      "grasped",
+      "tape_gun.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "or",
+        [
+          "absent",
+          "carton_cube.n.01_1"
+        ],
+        [
+          "taped",
+          "carton_cube.n.01_1"
+        ]
+      ],
+      [
+        "or",
+        [
+          "absent",
+          "carton_half.n.01_1"
+        ],
+        [
+          "taped",
+          "carton_half.n.01_1"
+        ]
+      ],
+      [
+        "or",
+        [
+          "absent",
+          "carton_wide.n.01_1"
+        ],
+        [
+          "taped",
+          "carton_wide.n.01_1"
+        ]
+      ]
+    ]
+  ],
+  "roles": {
+    "box": {
+      "kind": "single",
+      "slots": [
+        "carton_cube.n.01_1",
+        "carton_half.n.01_1",
+        "carton_wide.n.01_1"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "carton_wide.n.01_1"
+    ],
+    [
+      "carton_half.n.01_1"
+    ],
+    [
+      "carton_cube.n.01_1"
+    ]
+  ]
+}

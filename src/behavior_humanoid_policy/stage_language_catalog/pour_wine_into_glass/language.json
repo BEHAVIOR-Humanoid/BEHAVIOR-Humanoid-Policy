@@ -1,0 +1,82 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "pour_wine_into_glass",
+  "instruction": "Take the bottle of red wine from the wine rack shelf, put the {glass} on the bar counter, pour wine into the {glass}, and put the bottle on the bar counter.",
+  "scene": "restaurant",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/pour_wine_into_glass/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "nextto",
+      "agent.n.01_1",
+      "bottle_of_red_wine.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "bottle_of_red_wine.n.01_1",
+      "wine_wall.n.01_1"
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "stemware.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "stemware.n.01_1",
+      "bar_ice_bin.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "ontop",
+        [
+          "level_1"
+        ],
+        "stemware.n.01_1",
+        "bar_counter.n.01_1"
+      ],
+      [
+        "release",
+        "agent.n.01_1",
+        "stemware.n.01_1"
+      ]
+    ],
+    [
+      "filled",
+      "stemware.n.01_1",
+      "bottle_of_red_wine.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "ontop",
+        [
+          "level_1"
+        ],
+        "bottle_of_red_wine.n.01_1",
+        "bar_counter.n.01_1"
+      ],
+      [
+        "release",
+        "agent.n.01_1",
+        "bottle_of_red_wine.n.01_1"
+      ]
+    ]
+  ],
+  "roles": {
+    "glass": {
+      "kind": "single",
+      "slots": [
+        "stemware.n.01_1"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "stemware.n.01_1"
+    ]
+  ]
+}

@@ -1,0 +1,112 @@
+Leave meta/relative_stats.json alone when there are no relative actions
+
+generate_rel_stats rewrote meta/relative_stats.json in the dataset on every training start,
+even for an embodiment with no relative actions (ours: every action group is absolute), where
+it only ever writes {}. The write truncated the file first, so one failed write (full or
+read-only storage, a killed job) left a 0-byte file, and every later run on the dataset died
+with JSONDecodeError. Now it writes nothing when there is nothing to compute, writes through a
+temporary file when there is, and both it and LeRobotEpisodeLoader treat an empty or unreadable
+file as absent, with a warning.
+
+diff --git a/gr00t/data/dataset/lerobot_episode_loader.py b/gr00t/data/dataset/lerobot_episode_loader.py
+index ac615b7..3e74d44 100755
+--- a/gr00t/data/dataset/lerobot_episode_loader.py
++++ b/gr00t/data/dataset/lerobot_episode_loader.py
+@@ -56,6 +56,27 @@ LEROBOT_MODALITY_FILENAME = "modality.json"
+ LEROBOT_STATS_FILE_NAME = "stats.json"
+ LEROBOT_RELATIVE_STATS_FILE_NAME = "relative_stats.json"
+ 
++
++def read_rel_stats(stats_path: Path) -> dict:
++    """Behavior-Humanoid: the relative stats in *stats_path*; an empty or unreadable file (left by
++    an interrupted write) counts as none, with a warning, instead of crashing training."""
++    if not stats_path.exists():
++        return {}
++    try:
++        text = stats_path.read_text()
++        if not text.strip():
++            print(f"[gr00t stats] ignoring empty {stats_path}", flush=True)
++            return {}
++        stats = json.loads(text)
++    except (OSError, ValueError) as error:
++        print(f"[gr00t stats] ignoring unreadable {stats_path}: {error}", flush=True)
++        return {}
++    if not isinstance(stats, dict):
++        print(f"[gr00t stats] ignoring {stats_path}: not a JSON object", flush=True)
++        return {}
++    return stats
++
++
+ ALLOWED_MODALITIES = ["video", "state", "action", "language", "mask"]
+ DEFAULT_COLUMN_NAMES = {
+     "state": "observation.state",
+@@ -187,9 +208,10 @@ class LeRobotEpisodeLoader:
+             self.stats = json.load(f)
+ 
+         relative_stats_path = meta_dir / LEROBOT_RELATIVE_STATS_FILE_NAME
+-        if relative_stats_path.exists():
+-            with open(relative_stats_path, "r") as f:
+-                self.stats["relative_action"] = json.load(f)
++        # Behavior-Humanoid: an empty or unreadable file counts as absent, as in generate_rel_stats.
++        relative_stats = read_rel_stats(relative_stats_path)
++        if relative_stats:
++            self.stats["relative_action"] = relative_stats
+ 
+         # Extract key configuration parameters
+         self.feature_config = self.info_meta.get("features", {})
+diff --git a/gr00t/data/stats.py b/gr00t/data/stats.py
+index c5a27b9..3003132 100644
+--- a/gr00t/data/stats.py
++++ b/gr00t/data/stats.py
+@@ -29,6 +29,7 @@ Args:
+ """
+ 
+ import json
++import os
+ from pathlib import Path
+ 
+ import numpy as np
+@@ -36,7 +37,7 @@ import pandas as pd
+ from tqdm import tqdm
+ 
+ from gr00t.configs.data.embodiment_configs import MODALITY_CONFIGS
+-from gr00t.data.dataset.lerobot_episode_loader import LeRobotEpisodeLoader
++from gr00t.data.dataset.lerobot_episode_loader import LeRobotEpisodeLoader, read_rel_stats
+ from gr00t.data.state_action.action_chunking import EndEffectorActionChunk, JointActionChunk
+ from gr00t.data.state_action.pose import EndEffectorPose, JointPose
+ from gr00t.data.types import ActionRepresentation, ActionType, EmbodimentTag, ModalityConfig
+@@ -235,19 +236,25 @@ def generate_rel_stats(dataset_path: Path | str, embodiment_tag: EmbodimentTag)
+         for key, action_config in zip(action_config.modality_keys, action_config.action_configs)
+         if action_config.rep == ActionRepresentation.RELATIVE
+     ]
++    # Behavior-Humanoid: an embodiment with no relative actions has nothing to compute, so leave
++    # the dataset untouched. Rewriting it on every start left a 0-byte file whenever a write
++    # failed (full or read-only storage), and every later run crashed reading it.
++    if not action_keys:
++        return
+     stats_path = Path(dataset_path) / LE_ROBOT_REL_STATS_FILENAME
+-    if stats_path.exists():
+-        with open(stats_path, "r") as f:
+-            stats = json.load(f)
+-    else:
+-        stats = {}
+-    for action_key in sorted(action_keys):
+-        if action_key in stats:
+-            continue
++    stats = read_rel_stats(stats_path)
++    missing = [key for key in sorted(action_keys) if key not in stats]
++    if not missing:
++        return
++    for action_key in missing:
+         print(f"Generating relative stats for {dataset_path} {embodiment_tag} {action_key}")
+         stats[action_key] = calculate_stats_for_key(dataset_path, embodiment_tag, action_key)
+-    with open(stats_path, "w") as f:
++    # Behavior-Humanoid: write a temporary file and rename it, so a failed write never leaves a
++    # partial file in place.
++    temp = stats_path.with_suffix(f".tmp{os.getpid()}")
++    with open(temp, "w") as f:
+         json.dump(to_json_serializable(dict(stats)), f, indent=4)
++    os.replace(temp, stats_path)
+ 
+ 
+ def main(

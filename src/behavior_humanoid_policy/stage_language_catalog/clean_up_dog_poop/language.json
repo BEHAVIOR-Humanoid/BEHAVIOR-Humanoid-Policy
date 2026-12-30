@@ -1,0 +1,57 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "clean_up_dog_poop",
+  "instruction": "Pick up the dog poop with the poop picker, drop the dog poop into the trash can, and close the trash can.",
+  "scene": "house",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/clean_up_dog_poop/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "pickupfrom",
+      "poop_picker.n.01_1",
+      "outdoor_trash_can.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "inside",
+        "dog_poop.n.01_1",
+        "poop_picker.n.01_1"
+      ],
+      [
+        "not",
+        [
+          "onfloor",
+          "dog_poop.n.01_1",
+          "floor.n.01_1"
+        ]
+      ]
+    ],
+    [
+      "open",
+      "outdoor_trash_can.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "inside",
+        "dog_poop.n.01_1",
+        "outdoor_trash_can.n.01_1"
+      ],
+      [
+        "not",
+        [
+          "inside",
+          "poop_picker.n.01_1",
+          "outdoor_trash_can.n.01_1"
+        ]
+      ]
+    ],
+    [
+      "closed",
+      "outdoor_trash_can.n.01_1"
+    ]
+  ]
+}

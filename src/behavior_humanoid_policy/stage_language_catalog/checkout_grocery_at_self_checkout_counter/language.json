@@ -1,0 +1,115 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "checkout_grocery_at_self_checkout_counter",
+  "instruction": "Take the {grocery} from the shopping basket, scan the {grocery} at the self-checkout counter, walk to the paper grocery bag, and put the {grocery} inside.",
+  "scene": "supermarket",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/checkout_grocery_at_self_checkout_counter/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "pickupfrom",
+      "grocery.n.01_1",
+      "shopping_basket.n.01_1"
+    ],
+    [
+      "or",
+      [
+        "and",
+        [
+          "sampled",
+          "self_checkout_counter.n.01_1"
+        ],
+        [
+          "scanned",
+          "grocery.n.01_1",
+          "self_checkout_counter.n.01_1"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "self_checkout_counter.n.01_2"
+        ],
+        [
+          "scanned",
+          "grocery.n.01_1",
+          "self_checkout_counter.n.01_2"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "self_checkout_counter.n.01_3"
+        ],
+        [
+          "scanned",
+          "grocery.n.01_1",
+          "self_checkout_counter.n.01_3"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "self_checkout_counter.n.01_4"
+        ],
+        [
+          "scanned",
+          "grocery.n.01_1",
+          "self_checkout_counter.n.01_4"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "self_checkout_counter.n.01_5"
+        ],
+        [
+          "scanned",
+          "grocery.n.01_1",
+          "self_checkout_counter.n.01_5"
+        ]
+      ],
+      [
+        "and",
+        [
+          "sampled",
+          "self_checkout_counter.n.01_6"
+        ],
+        [
+          "scanned",
+          "grocery.n.01_1",
+          "self_checkout_counter.n.01_6"
+        ]
+      ]
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "paper_bag.n.01_1"
+    ],
+    [
+      "inside",
+      "grocery.n.01_1",
+      "paper_bag.n.01_1"
+    ]
+  ],
+  "roles": {
+    "grocery": {
+      "kind": "single",
+      "slots": [
+        "grocery.n.01_1"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "grocery.n.01_1"
+    ]
+  ]
+}

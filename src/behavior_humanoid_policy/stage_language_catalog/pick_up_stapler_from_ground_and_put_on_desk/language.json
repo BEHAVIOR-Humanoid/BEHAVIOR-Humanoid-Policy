@@ -1,0 +1,35 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "pick_up_stapler_from_ground_and_put_on_desk",
+  "instruction": "Walk to the stapler on the floor, pick up the stapler, and put the stapler on the desk.",
+  "scene": "office",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/pick_up_stapler_from_ground_and_put_on_desk/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "nextto",
+      "agent.n.01_1",
+      "stapler.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "stapler.n.01_1",
+      "floor.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "ontop",
+        "stapler.n.01_1",
+        "wooden_desk.n.01_4"
+      ],
+      [
+        "release",
+        "agent.n.01_1",
+        "stapler.n.01_1"
+      ]
+    ]
+  ]
+}

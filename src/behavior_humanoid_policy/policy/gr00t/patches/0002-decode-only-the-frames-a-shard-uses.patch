@@ -1,0 +1,123 @@
+Decode only the video frames a shard uses
+
+ShardedSingleStepDataset.get_shard used to decode every frame of each episode it
+draws from, then keep the 1/num_splits of them its steps read. At our
+episode_sampling_rate (0.01: ~40 episodes per 1024-step shard instead of ~4) that
+would be 100 decoded frames per frame used. LeRobotEpisodeLoader.get_episode takes
+the frames to decode (every other row's video entry is None); __getitem__ still
+decodes all of them. torchcodec opens videos in "approximate" seek mode, as LeRobot
+does, because the default "exact" mode reads every packet of a file on each open.
+Steps, states, actions and the frames they read are unchanged: on wrist (3-camera)
+and ego datasets every sample matched upstream's exact, whole-episode decode, and
+loader CPU per sample fell about 3.5x at rate 0.01.
+
+diff --git a/gr00t/data/dataset/lerobot_episode_loader.py b/gr00t/data/dataset/lerobot_episode_loader.py
+index 151668d..ac615b7 100755
+--- a/gr00t/data/dataset/lerobot_episode_loader.py
++++ b/gr00t/data/dataset/lerobot_episode_loader.py
+@@ -562,6 +562,11 @@ class LeRobotEpisodeLoader:
+         return new_languages
+ 
+     def __getitem__(self, idx: int) -> pd.DataFrame:
++        return self.get_episode(idx)
++
++    def get_episode(
++        self, idx: int, frame_indices: np.ndarray | None = None, clip: bool = False
++    ) -> pd.DataFrame:
+         """
+         Load complete episode data as a processed DataFrame.
+ 
+@@ -571,6 +576,10 @@ class LeRobotEpisodeLoader:
+ 
+         Args:
+             idx: Episode index to load
++            frame_indices: Behavior-Humanoid: rows whose video frames to decode (as
++                ``iloc`` positions); every other row's video entry is None. None decodes
++                every frame.
++            clip: Clip frame_indices into the episode, as ``allow_padding`` does.
+ 
+         Returns:
+             DataFrame with columns for all modalities and timestamps, with video frames
+@@ -600,14 +609,30 @@ class LeRobotEpisodeLoader:
+         df = df.iloc[:actual_length]
+ 
+         # Load synchronized video data
+-        video_data = self._load_video_data(episode_id, np.arange(actual_length))
++        # Behavior-Humanoid: decode only the rows a caller will read. A shard uses a few
++        # frames of each episode, and decoding all of them was most of the loader's time.
++        if frame_indices is None:
++            decode_indices = np.arange(actual_length)
++        else:
++            wanted = np.asarray(frame_indices, dtype=np.int64)
++            if clip:
++                wanted = np.clip(wanted, 0, actual_length - 1)
++            # The rows iloc reaches: negative positions count from the end.
++            wanted = wanted[(wanted >= -actual_length) & (wanted < actual_length)]
++            decode_indices = np.unique(wanted % max(actual_length, 1))
++        video_data = (
++            self._load_video_data(episode_id, decode_indices) if len(decode_indices) else {}
++        )
+ 
+         # Add video frames to dataframe as PIL Images
+         for key in video_data.keys():
+-            assert len(video_data[key]) == len(df), (
+-                f"Video data for {key} has length {len(video_data[key])} but dataframe has length {len(df)}"
++            assert len(video_data[key]) == len(decode_indices), (
++                f"Video data for {key} has length {len(video_data[key])} but {len(decode_indices)} frames were requested"
+             )
+-            df[f"video.{key}"] = [frame for frame in video_data[key]]
++            column = [None] * len(df)
++            for row, frame in zip(decode_indices, video_data[key]):
++                column[row] = frame
++            df[f"video.{key}"] = column
+ 
+         # Load synchronized mask data
+         mask_data = self._load_mask_data(episode_id, np.arange(actual_length))
+diff --git a/gr00t/data/dataset/sharded_single_step_dataset.py b/gr00t/data/dataset/sharded_single_step_dataset.py
+index 1077cdc..30f712b 100644
+--- a/gr00t/data/dataset/sharded_single_step_dataset.py
++++ b/gr00t/data/dataset/sharded_single_step_dataset.py
+@@ -279,9 +279,19 @@ class ShardedSingleStepDataset(ShardedDataset):
+         """
+         episodes = self.sharded_episodes[idx]
+         datapoints = []
++        video_deltas = (
++            self.modality_configs["video"].delta_indices if "video" in self.modality_configs else []
++        )
+         for ep_idx, step_indices in episodes:
+-            # Load episode data once per episode in shard
+-            episode_data = self.episode_loader[ep_idx]
++            # Behavior-Humanoid: a short episode can leave a split empty; it needs no load.
++            if len(step_indices) == 0:
++                continue
++            # Load episode data once per episode in shard, decoding only the video frames
++            # extract_step_data reads for these steps (Behavior-Humanoid).
++            frame_indices = [step + delta for step in step_indices for delta in video_deltas]
++            episode_data = self.episode_loader.get_episode(
++                ep_idx, frame_indices, clip=self.allow_padding
++            )
+             for step_index in step_indices:
+                 datapoints.append(self.get_datapoint(episode_data, step_index))
+         return datapoints
+diff --git a/gr00t/utils/video_utils.py b/gr00t/utils/video_utils.py
+index 5ab04ae..ce936e9 100644
+--- a/gr00t/utils/video_utils.py
++++ b/gr00t/utils/video_utils.py
+@@ -363,8 +363,16 @@ def get_frames_by_indices(
+     video_backend = resolve_backend(video_path, video_backend)
+     if video_backend == "torchcodec":
+         torchcodec = _lazy_import_torchcodec()
++        # Behavior-Humanoid: "approximate" maps indices to timestamps from the stream's
++        # metadata instead of scanning every packet when the file is opened, as LeRobot
++        # does for these videos. A shard opens each of ~40 episodes' videos for a few
++        # frames, so the scan cost more than the decode.
+         decoder = torchcodec.decoders.VideoDecoder(
+-            video_path, device="cpu", dimension_order="NHWC", num_ffmpeg_threads=0
++            video_path,
++            device="cpu",
++            dimension_order="NHWC",
++            num_ffmpeg_threads=0,
++            seek_mode="approximate",
+         )
+         return decoder.get_frames_at(indices=indices).data.numpy()
+     elif video_backend == "decord":

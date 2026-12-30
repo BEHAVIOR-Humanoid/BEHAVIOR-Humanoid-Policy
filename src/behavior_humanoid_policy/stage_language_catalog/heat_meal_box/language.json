@@ -1,0 +1,65 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "heat_meal_box",
+  "instruction": "Take the meal box out of the refrigerator, heat the meal box in the microwave, and put the meal box on the kitchen island.",
+  "scene": "office",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/heat_meal_box/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "open",
+      "french_door_refrigerator.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "meal_box.n.01_1",
+      "french_door_refrigerator.n.01_1"
+    ],
+    [
+      "closed",
+      "french_door_refrigerator.n.01_1"
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "microwave.n.01_1"
+    ],
+    [
+      "open",
+      "microwave.n.01_1"
+    ],
+    [
+      "inside",
+      "meal_box.n.01_1",
+      "microwave.n.01_1"
+    ],
+    [
+      "closed",
+      "microwave.n.01_1"
+    ],
+    [
+      "cooked",
+      "meal_box.n.01_1"
+    ],
+    [
+      "open",
+      "microwave.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "meal_box.n.01_1",
+      "microwave.n.01_1"
+    ],
+    [
+      "closed",
+      "microwave.n.01_1"
+    ],
+    [
+      "ontop",
+      "meal_box.n.01_1",
+      "kitchen_island.n.01_1"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "load_paper_to_printer",
+  "instruction": "Take the stack of paper from the desk, put the stack of paper inside the office printer, and close the office printer.",
+  "scene": "office",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/load_paper_to_printer/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "nextto",
+      "agent.n.01_1",
+      "paper.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "paper.n.01_1",
+      "wooden_desk.n.01_6"
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "printer.n.01_1"
+    ],
+    [
+      "open",
+      "printer.n.01_1"
+    ],
+    [
+      "inside",
+      "paper.n.01_1",
+      "printer.n.01_1"
+    ],
+    [
+      "closed",
+      "printer.n.01_1"
+    ]
+  ]
+}

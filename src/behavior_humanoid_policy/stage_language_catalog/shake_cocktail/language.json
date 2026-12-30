@@ -1,0 +1,147 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "shake_cocktail",
+  "instruction": "Pour {liquor#*} into the cocktail shaker, put on the lid, shake, remove the lid, pour the cocktail into the {glass}, and put the shaker on the bar counter.",
+  "scene": "restaurant",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/shake_cocktail/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "or",
+      [
+        "pickupfrom",
+        "liquor_bottle.n.01_1",
+        "bar_counter.n.01_1"
+      ],
+      [
+        "pickupfrom",
+        "liquor_bottle.n.01_2",
+        "bar_counter.n.01_1"
+      ]
+    ],
+    [
+      "or",
+      [
+        "filled",
+        "cocktail_shaker.n.01_1",
+        "liquor_bottle.n.01_1"
+      ],
+      [
+        "filled",
+        "cocktail_shaker.n.01_1",
+        "liquor_bottle.n.01_2"
+      ]
+    ],
+    [
+      "or",
+      [
+        "and",
+        [
+          "filled",
+          "cocktail_shaker.n.01_1",
+          "liquor_bottle.n.01_1"
+        ],
+        [
+          "pickupfrom",
+          "liquor_bottle.n.01_2",
+          "bar_counter.n.01_1"
+        ]
+      ],
+      [
+        "and",
+        [
+          "filled",
+          "cocktail_shaker.n.01_1",
+          "liquor_bottle.n.01_2"
+        ],
+        [
+          "pickupfrom",
+          "liquor_bottle.n.01_1",
+          "bar_counter.n.01_1"
+        ]
+      ]
+    ],
+    [
+      "and",
+      [
+        "filled",
+        "cocktail_shaker.n.01_1",
+        "liquor_bottle.n.01_1"
+      ],
+      [
+        "filled",
+        "cocktail_shaker.n.01_1",
+        "liquor_bottle.n.01_2"
+      ]
+    ],
+    [
+      "pickupfrom",
+      "cocktail_shaker.n.01_1",
+      "bar_counter.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "cocktail_shaker_lid.n.01_1",
+      "bar_counter.n.01_1"
+    ],
+    [
+      "attached",
+      "cocktail_shaker_lid.n.01_1",
+      "cocktail_shaker.n.01_1"
+    ],
+    [
+      "shaken",
+      "cocktail_shaker.n.01_1"
+    ],
+    [
+      "not",
+      [
+        "attached",
+        "cocktail_shaker_lid.n.01_1",
+        "cocktail_shaker.n.01_1"
+      ]
+    ],
+    [
+      "filled",
+      "glassware.n.01_1",
+      "cocktail_shaker.n.01_1"
+    ],
+    [
+      "and",
+      [
+        "ontop",
+        "cocktail_shaker.n.01_1",
+        "bar_counter.n.01_1"
+      ],
+      [
+        "release",
+        "agent.n.01_1",
+        "cocktail_shaker.n.01_1"
+      ]
+    ]
+  ],
+  "roles": {
+    "liquor": {
+      "kind": "list",
+      "slots": [
+        "liquor_bottle.n.01_1",
+        "liquor_bottle.n.01_2"
+      ]
+    },
+    "glass": {
+      "kind": "single",
+      "slots": [
+        "glassware.n.01_1"
+      ]
+    }
+  },
+  "allowed_slots": [
+    [
+      "liquor_bottle.n.01_1",
+      "liquor_bottle.n.01_2",
+      "glassware.n.01_1"
+    ]
+  ]
+}

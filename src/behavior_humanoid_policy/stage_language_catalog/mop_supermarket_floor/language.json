@@ -1,0 +1,23 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "mop_supermarket_floor",
+  "instruction": "Grab the mop and mop the dirty patch on the supermarket floor.",
+  "scene": "supermarket",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/mop_supermarket_floor/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "grasped",
+      "mop.n.01_1"
+    ],
+    [
+      "not",
+      [
+        "dusty",
+        "dust.n.01_1"
+      ]
+    ]
+  ]
+}

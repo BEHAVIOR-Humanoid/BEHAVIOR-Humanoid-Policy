@@ -1,0 +1,118 @@
+# @package _global_
+# Behavior-Humanoid G1: consume policy/gr00t/convert.py's v2.1 tree without rewriting it.
+defaults:
+  - dreamzero/base_48_wan_fine_aug_relative
+  - _self_
+
+max_state_dim: 48
+max_action_dim: 80
+use_global_metadata: false
+relative_action: false
+max_chunk_size: 2
+pad_to_max_chunks: true
+dataset_shard_sampling_rate: 1.0
+mixture_dataset_cls: groot.vla.data.dataset.lerobot_sharded.ShardedLeRobotMixtureDataset.from_mixture_spec
+single_dataset_cls: groot.vla.data.dataset.lerobot_sharded.ShardedLeRobotSubLangSingleActionChunkDatasetDROID
+
+g1_bh_data_root: null
+# Filled from the dataset action groups by the repository training launcher.
+bh_action_normalization_modes: null
+
+modality_config_bh:
+  video:
+    _target_: groot.vla.data.dataset.ModalityConfig
+    delta_indices: [0, 4, 8, 12, 16, 20, 24, 28, 32]
+    eval_delta_indices: [0]
+    modality_keys: [video.left, video.wrist_left, video.wrist_right]
+  state:
+    _target_: groot.vla.data.dataset.ModalityConfig
+    delta_indices: [0]
+    modality_keys: [state.proprio]
+  action:
+    _target_: groot.vla.data.dataset.ModalityConfig
+    delta_indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+                    16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    modality_keys: [action.sonic_latent, action.left_hand, action.right_hand, action.neck]
+  language:
+    _target_: groot.vla.data.dataset.ModalityConfig
+    delta_indices: [0]
+    modality_keys: [annotation.human.task_description]
+
+transform_bh:
+  _target_: groot.vla.data.transform.ComposedModalityTransform
+  transforms:
+    - _target_: groot.vla.data.transform.VideoToTensor
+      apply_to: ${modality_config_bh.video.modality_keys}
+    - _target_: groot.vla.data.transform.VideoCrop
+      apply_to: ${modality_config_bh.video.modality_keys}
+      scale: 0.95
+      mode: random
+    - _target_: groot.vla.data.transform.VideoResize
+      apply_to: ${modality_config_bh.video.modality_keys}
+      height: ${image_resolution_height}
+      width: ${image_resolution_width}
+      interpolation: linear
+    - _target_: groot.vla.data.transform.VideoColorJitter
+      apply_to: ${modality_config_bh.video.modality_keys}
+      brightness: 0.3
+      contrast: 0.4
+      saturation: 0.5
+      hue: 0.08
+    - _target_: groot.vla.data.transform.VideoToNumpy
+      apply_to: ${modality_config_bh.video.modality_keys}
+    - _target_: groot.vla.data.transform.StateActionToTensor
+      apply_to: ${modality_config_bh.state.modality_keys}
+    - _target_: groot.vla.data.transform.StateActionTransform
+      apply_to: ${modality_config_bh.state.modality_keys}
+      normalization_modes:
+        state.proprio: min_max
+    - _target_: groot.vla.data.transform.StateActionToTensor
+      apply_to: ${modality_config_bh.action.modality_keys}
+    - _target_: groot.vla.data.transform.StateActionTransform
+      apply_to: ${modality_config_bh.action.modality_keys}
+      normalization_modes: ${bh_action_normalization_modes}
+    - _target_: groot.vla.data.transform.ConcatTransform
+      video_concat_order: ${modality_config_bh.video.modality_keys}
+      state_concat_order: ${modality_config_bh.state.modality_keys}
+      action_concat_order: ${modality_config_bh.action.modality_keys}
+    - _target_: groot.vla.data.transform.PadToMaxChunkSize
+      enabled: ${pad_to_max_chunks}
+      max_chunk_size: ${max_chunk_size}
+    - ${model_specific_transform}
+
+modality_configs:
+  psix_g1_sonic_neck: ${modality_config_bh}
+transforms:
+  psix_g1_sonic_neck: ${transform_bh}
+metadata_versions:
+  psix_g1_sonic_neck: bh01
+fps:
+  psix_g1_sonic_neck: 50
+
+train_dataset:
+  _target_: ${mixture_dataset_cls}
+  _convert_: object
+  mixture_spec:
+    - dataset_path:
+        psix_g1_sonic_neck:
+          - ${g1_bh_data_root}
+      dataset_weight: 1.0
+      distribute_weights: true
+  dataset_class: ${single_dataset_cls}
+  all_modality_configs: ${modality_configs}
+  all_transforms: ${transforms}
+  metadata_versions: ${metadata_versions}
+  fps: ${fps}
+  dataset_kwargs:
+    video_backend: decord
+    use_global_metadata: ${use_global_metadata}
+    max_chunk_size: ${max_chunk_size}
+    relative_action: ${relative_action}
+    num_latent_per_block: ${num_frame_per_block}
+    action_steps_per_chunk: ${num_action_per_block}
+    allow_padding_at_end: ${allow_padding_at_end}
+  mixture_kwargs:
+    training: true
+    balance_dataset_weights: false
+    seed: 42
+    shard_sampling_rate: ${dataset_shard_sampling_rate}

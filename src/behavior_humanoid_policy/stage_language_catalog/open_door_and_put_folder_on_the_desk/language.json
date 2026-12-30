@@ -1,0 +1,41 @@
+{
+  "catalog_schema_version": 3,
+  "task_name": "open_door_and_put_folder_on_the_desk",
+  "instruction": "Pick up the folder from the long white table, open the wooden door, walk through the wooden door, and put the folder on the conference table.",
+  "scene": "office",
+  "source": {
+    "definition_path": "bhddl/bhddl/activity_definitions/open_door_and_put_folder_on_the_desk/problem0.bhddl"
+  },
+  "goal_expression": [
+    "seq",
+    [
+      "nextto",
+      "agent.n.01_1",
+      "folder.n.01_1"
+    ],
+    [
+      "pickupfrom",
+      "folder.n.01_1",
+      "long_white_table.n.01_1"
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "light_wooden_door.n.01_2"
+    ],
+    [
+      "open",
+      "light_wooden_door.n.01_2"
+    ],
+    [
+      "nextto",
+      "agent.n.01_1",
+      "conference_table.n.01_1"
+    ],
+    [
+      "ontop",
+      "folder.n.01_1",
+      "conference_table.n.01_1"
+    ]
+  ]
+}
