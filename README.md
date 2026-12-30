@@ -48,7 +48,7 @@ Check the [model requirements](docs/training.md#model-requirements) before insta
 Choose **Install Environment** > **Policy (Training & Inference)** and select your model.
 Review the commands and press **y** to create or update `bh_policy`. ACT and Diffusion share one installation.
 
-### Download Dataset
+### Download dataset
 
 Use your local data or reopen `./bh` and choose **Download** > **Training Dataset**.
 The examples below use the default download directory, `~/datasets/BEHAVIOR-Humanoid`.
